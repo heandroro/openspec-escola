@@ -8,7 +8,7 @@
 
 ## 2. Verificação
 
-- [ ] 2.1 Abrir um pull request de verificação e confirmar que o status check aparece
-- [ ] 2.2 Confirmar que o CI passa quando os testes passam
-- [ ] 2.3 Introduzir uma falha proposital (temporária) e confirmar que o CI reporta falha corretamente; reverter antes de mesclar
+- [x] 2.1 Abrir um pull request de verificação e confirmar que o status check aparece
+- [x] 2.2 Confirmar que o CI passa quando os testes passam
+- [x] 2.3 Introduzir uma falha proposital (temporária) e confirmar que o CI reporta falha corretamente; reverter antes de mesclar
 - [x] 2.4 Documentar no README (ou em comentário do workflow) que habilitar branch protection exigindo esse check é um passo manual pendente no GitHub
