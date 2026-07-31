@@ -89,18 +89,37 @@ Definida em `openspec/config.yaml` (contexto lido automaticamente pelo OpenSpec 
 
 ## Como rodar (apps/api)
 
+### 1. Instalar
+
 ```bash
 cd apps/api
 npm install
 npx prisma generate
+```
 
-# banco de dados local
-docker compose up -d
-cp .env.example .env
-npx prisma migrate deploy
+### 2. Testar
 
-npm run dev     # inicia a API em http://localhost:3000
+```bash
 npm test        # roda a suíte de testes (usa repositórios em memória, não precisa do banco)
+```
+
+### 3. Rodar em desenvolvimento
+
+Requer um Postgres local — o `docker-compose.yml` sobe um pra você:
+
+```bash
+docker compose up -d           # Postgres em localhost:5432
+cp .env.example .env
+npx prisma migrate deploy      # aplica as migrations no banco local
+
+npm run dev                    # inicia a API em http://localhost:3000, com reload automático
+```
+
+### 4. Compilar e rodar em produção
+
+```bash
+npm run build    # compila TypeScript -> dist/ (tsc)
+npm start        # roda a versão compilada (node dist/server.js) — precisa do mesmo .env/banco do passo 3
 ```
 
 ## Planejamento e próximas entregas
