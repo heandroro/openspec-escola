@@ -122,6 +122,12 @@ npm run build    # compila TypeScript -> dist/ (tsc)
 npm start        # roda a versão compilada (node dist/server.js) — precisa do mesmo .env/banco do passo 3
 ```
 
+## CI
+
+Todo push e pull request contra `main` roda a suíte de testes de `apps/api` automaticamente via GitHub Actions (`.github/workflows/ci.yml`).
+
+> **Pendente (manual):** o status check do CI ainda não é obrigatório para merge. Para exigir isso, um administrador do repositório precisa habilitar uma *branch protection rule* em `main` no GitHub (Settings → Branches → Branch protection rules → Require status checks to pass) marcando o check `Test (apps/api)`. Essa configuração vive no GitHub, não em arquivo versionado.
+
 ## Planejamento e próximas entregas
 
 Todo o histórico de decisões (por que cada entrega existe, o que ficou de fora, escolhas de modelo de dados) vive em `openspec/changes/`. Para ver o que está ativo:
