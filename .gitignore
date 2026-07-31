@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+
+# Environment (.env.example stays tracked — it's not matched by these patterns)
+.env
+.env.local
+.env.*.local
+
+# OS
+.DS_Store
+
+# Logs
+npm-debug.log*
+*.log
+
+# Claude Code — personal/local settings, not shared across the team
+.claude/settings.local.json
+
+# Skills installed via `npx skills add` — regenerate with `npx skills experimental_install`.
+# Source repo + a content hash per skill are tracked in skills-lock.json instead of
+# vendoring the third-party content itself.
+.agents/skills/

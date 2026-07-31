@@ -1,0 +1,14 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: escola
+      POSTGRES_PASSWORD: escola
+      POSTGRES_DB: escola
+    ports:
+      - "5432:5432"
+    volumes:
+      - escola_postgres_data:/var/lib/postgresql/data
+
+volumes:
+  escola_postgres_data:
