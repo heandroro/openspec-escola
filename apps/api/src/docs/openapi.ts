@@ -6,6 +6,7 @@ import "../modules/anoLetivo/anoLetivo.openapi.js";
 import "../modules/turma/turma.openapi.js";
 import "../modules/aluno/aluno.openapi.js";
 import "../modules/matricula/matricula.openapi.js";
+import "../modules/auth/auth.openapi.js";
 
 registry.registerPath({
   method: "get",
