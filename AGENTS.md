@@ -20,6 +20,8 @@ Para instalar, testar, rodar e compilar `apps/api`, veja `README.md` — seçõe
 
 `openspec list` mostra as changes ativas no momento.
 
+Convenções de skills de frontend (quais consultar e quando) vivem em `openspec/config.yaml` (`operations.apply.guidance`, `rules.design`) — não duplicadas aqui.
+
 ## Ciclo de vida de uma change
 
 ```

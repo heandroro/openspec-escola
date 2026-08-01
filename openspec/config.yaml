@@ -43,6 +43,13 @@ context: |
 #       guidance:
 #         - Summarize the archive outcome before finishing
 
+rules:
+  design:
+    - Para changes de frontend, referencie decisões de react-patterns
+      (ex. árvore de decisão de state management, limites de componente
+      server/client) e frontend-design (direção estética) ao justificar
+      arquitetura de UI.
+
 operations:
   apply:
     guidance:
@@ -50,6 +57,9 @@ operations:
         pull request — não commite direto em main. Main tem branch
         protection exigindo o check de CI antes de permitir merge.
         Mesclar o PR sempre pede confirmação explícita ao usuário antes.
+      - Ao implementar código de frontend, siga react-patterns e
+        frontend-design; testes de componentes seguem react-testing;
+        código Expo/React Native segue react-native-patterns.
   archive:
     guidance:
       - Depois de arquivar, considere se README.md (seções Status e Estrutura
