@@ -44,6 +44,12 @@ context: |
 #         - Summarize the archive outcome before finishing
 
 operations:
+  apply:
+    guidance:
+      - Implemente numa branch própria (nome = nome da change) e abra um
+        pull request — não commite direto em main. Main tem branch
+        protection exigindo o check de CI antes de permitir merge.
+        Mesclar o PR sempre pede confirmação explícita ao usuário antes.
   archive:
     guidance:
       - Depois de arquivar, considere se README.md (seções Status e Estrutura
