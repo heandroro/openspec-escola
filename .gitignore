@@ -4,6 +4,8 @@ node_modules/
 # Build output
 dist/
 build/
+.next/
+*.tsbuildinfo
 
 # Environment (.env.example stays tracked — it's not matched by these patterns)
 .env
