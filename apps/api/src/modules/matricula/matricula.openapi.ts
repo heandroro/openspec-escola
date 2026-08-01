@@ -116,6 +116,7 @@ registry.registerPath({
       content: { "application/json": { schema: matriculaResponseSchema } },
     },
     400: errorResponses.validation,
+    404: errorResponses.notFound,
   },
 });
 

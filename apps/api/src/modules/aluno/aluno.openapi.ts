@@ -86,5 +86,6 @@ registry.registerPath({
       content: { "application/json": { schema: alunoResponseSchema } },
     },
     400: errorResponses.validation,
+    404: errorResponses.notFound,
   },
 });
