@@ -67,3 +67,26 @@ Exemplos já arquivados usando essa convenção:
 - Commitar sem o usuário ter pedido.
 - Pular hooks ou CI (`--no-verify`) sem pedido explícito.
 - Inventar um requisito de spec só para a validação do `openspec` passar.
+
+## Histórico de Alterações Recentes
+
+Mantido pelo comando `/handoff`. Pode estar desatualizado entre execuções — `git log` e `openspec/changes/archive/` são a fonte de verdade.
+
+| Data | Change | O que entregou |
+|---|---|---|
+| 2026-08-01 | `add-user-auth` | Autenticação por sessão (`Usuario`/`Sessao`, `POST /login`, `POST /logout`, middleware `requireSession`); todos os endpoints de negócio passaram a exigir sessão válida. PR #7, mesclado. |
+| 2026-08-01 | `wire-frontend-skills-to-openspec` | Ligou as skills de frontend ao `openspec/config.yaml` (`operations.apply.guidance`, `rules.design`), antes de existir app de frontend. |
+| 2026-08-01 | `sync-repo-docs-on-archive` | Levou a orientação de sincronizar docs do repo para `operations.archive.guidance`. |
+| 2026-08-01 | `adopt-pr-workflow` | Adotou branch + PR para toda change e ligou branch protection real em `main` (`Test (apps/api)`, `enforce_admins: true`). |
+| 2026-07-31 | `cover-404-behavior` | Cobriu com testes e documentou o comportamento 404 que já existia. `skip_specs`. |
+| 2026-07-31 | `nest-matricula-listing-routes` | Trocou a união de query params por rotas REST aninhadas (`/alunos/:id/matriculas`, `/turmas/:id/matriculas`). `skip_specs`. |
+| 2026-07-31 | `add-ci-pipeline` | GitHub Actions rodando a suíte a cada push/PR em `main`. |
+| 2026-07-31 | `add-openapi-docs` | OpenAPI gerado dos schemas Zod, Swagger UI em `/docs`, e teste de contrato que detecta drift entre rotas e documentação. |
+| 2026-07-31 | `cadastro-matricula` | Entrega inicial: ano letivo, turma, aluno, matrícula e transferência. |
+
+## Próximos Passos Recomendados
+
+Mantido pelo comando `/handoff`. Confirme com o usuário antes de agir sobre qualquer item daqui.
+
+- **Primeira entrega de frontend (web)** — explorada em `/opsx:explore`, ainda **não** proposta como change. Decisões já tomadas na exploração: Next.js primeiro (mobile depois), Server Components + Server Actions sem React Query/SWR nesta fase, tipos duplicados entre API e web (não compartilhados nem gerados), e autenticação como pré-requisito — este último já entregue por `add-user-auth`. Próximo passo concreto: `/opsx:propose` para essa entrega.
+- Nenhuma change ativa e nenhum PR aberto no momento.
