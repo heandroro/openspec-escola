@@ -25,6 +25,13 @@ const conflictErrorSchema = registry.register(
   }),
 );
 
+const unauthorizedErrorSchema = registry.register(
+  "UnauthorizedError",
+  z.object({
+    error: z.string().openapi({ example: "Credenciais inválidas" }),
+  }),
+);
+
 export const errorResponses = {
   validation: {
     description: "Dados inválidos",
@@ -37,5 +44,9 @@ export const errorResponses = {
   conflict: {
     description: "Conflito",
     content: { "application/json": { schema: conflictErrorSchema } },
+  },
+  unauthorized: {
+    description: "Não autenticado ou credenciais inválidas",
+    content: { "application/json": { schema: unauthorizedErrorSchema } },
   },
 };
