@@ -10,6 +10,7 @@ Sistema de gestão administrativa escolar — matrícula, turmas, frequência e 
 | Entrega | Escopo | Status |
 |---|---|---|
 | 1. Cadastro & Matrícula | Ano letivo, turma, aluno, matrícula, transferência | ✅ Implementada (`apps/api`) |
+| Interface web (Entrega 1) | Login, painel, turmas, alunos, matrícula/transferência | ✅ Implementada (`apps/web`) |
 | 2. Montagem da Turma | Professor × disciplina × turma | 📋 Planejada |
 | 3. Frequência | Professor lança presença por aula | 📋 Planejada |
 | 4. Notas & Fechamento | Cálculo de média/aprovação/recuperação + boletim | 📋 Planejada |
@@ -21,6 +22,7 @@ O roadmap completo e o raciocínio por trás de cada entrega estão em `openspec
 ```
 apps/
   api/              API REST (Node.js/TypeScript) — Entrega 1 implementada aqui
+  web/              Interface web (Next.js) — login, painel, turmas, alunos, matrícula/transferência
 openspec/
   config.yaml       Contexto do projeto (domínio, stack) lido automaticamente ao criar artefatos
   changes/          Uma pasta por entrega: proposal.md, specs/, design.md, tasks.md
@@ -81,7 +83,7 @@ Definida em `openspec/config.yaml` (contexto lido automaticamente pelo OpenSpec 
 
 | Camada | Escolha | Docs |
 |---|---|---|
-| Frontend web | React (Next.js) — ainda não implementado | — |
+| Frontend web | React (Next.js), Server Components + Server Actions (`apps/web`) | https://nextjs.org |
 | Frontend mobile | Expo / React Native — ainda não implementado | — |
 | Backend | Node.js/TypeScript, API REST (`apps/api`) | https://nodejs.org · https://www.typescriptlang.org |
 | Framework HTTP | [Express](https://expressjs.com) | https://expressjs.com |
@@ -126,9 +128,40 @@ npm run build    # compila TypeScript -> dist/ (tsc)
 npm start        # roda a versão compilada (node dist/server.js) — precisa do mesmo .env/banco do passo 3
 ```
 
+## Como rodar (apps/web)
+
+Requer `apps/api` rodando em `http://localhost:3000` (ver seção anterior) — `apps/web` não tem banco próprio, é só a interface sobre a API.
+
+### 1. Instalar
+
+```bash
+cd apps/web
+npm install
+cp .env.example .env    # API_BASE_URL já aponta pra http://localhost:3000
+```
+
+### 2. Testar
+
+```bash
+npm test        # Vitest + Testing Library + MSW (mocka as chamadas a apps/api, não precisa da API rodando)
+```
+
+### 3. Rodar em desenvolvimento
+
+```bash
+npm run dev      # http://localhost:3001 (3000 já é usado por apps/api)
+```
+
+### 4. Compilar e rodar em produção
+
+```bash
+npm run build
+npm start        # http://localhost:3001
+```
+
 ## CI
 
-Todo push e pull request contra `main` roda a suíte de testes de `apps/api` automaticamente via GitHub Actions (`.github/workflows/ci.yml`).
+Todo push e pull request contra `main` roda as suítes de teste de `apps/api` e `apps/web` automaticamente via GitHub Actions (`.github/workflows/ci.yml`).
 
 `main` tem *branch protection* exigindo que o check `Test (apps/api)` passe antes de permitir merge — vale inclusive para o dono do repositório. Essa configuração vive nas settings do GitHub, não em arquivo versionado.
 
