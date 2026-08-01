@@ -4,12 +4,12 @@ import { asyncHandler } from "../../lib/asyncHandler.js";
 import { parseOrThrow } from "../../lib/validate.js";
 import type { TurmaService } from "./turma.service.js";
 
-const criarTurmaSchema = z.object({
+export const criarTurmaSchema = z.object({
   nome: z.string().trim().min(1),
   anoLetivoId: z.string().uuid(),
 });
 
-const listarTurmasQuerySchema = z.object({
+export const listarTurmasQuerySchema = z.object({
   anoLetivoId: z.string().uuid(),
 });
 

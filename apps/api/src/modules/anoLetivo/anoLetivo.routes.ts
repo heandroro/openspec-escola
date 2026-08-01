@@ -4,7 +4,7 @@ import { asyncHandler } from "../../lib/asyncHandler.js";
 import { parseOrThrow } from "../../lib/validate.js";
 import type { AnoLetivoService } from "./anoLetivo.service.js";
 
-const criarAnoLetivoSchema = z.object({
+export const criarAnoLetivoSchema = z.object({
   ano: z.number().int().min(2000).max(2100),
 });
 

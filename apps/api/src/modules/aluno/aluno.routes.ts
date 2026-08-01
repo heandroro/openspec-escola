@@ -5,12 +5,12 @@ import { asyncHandler } from "../../lib/asyncHandler.js";
 import { parseOrThrow } from "../../lib/validate.js";
 import type { AlunoService } from "./aluno.service.js";
 
-const cadastroAlunoSchema = z.object({
+export const cadastroAlunoSchema = z.object({
   nomeCompleto: z.string().trim().min(1),
   dataNascimento: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "use o formato YYYY-MM-DD"),
 });
 
-const buscaAlunoQuerySchema = z.object({
+export const buscaAlunoQuerySchema = z.object({
   nome: z.string().trim().min(1),
 });
 

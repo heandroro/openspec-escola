@@ -1,4 +1,5 @@
 import express, { type Express, type NextFunction, type Request, type Response } from "express";
+import { docsRoutes } from "./docs/docs.routes.js";
 import { ConflictError, NotFoundError, ValidationError } from "./domain/errors.js";
 import { alunoRoutes } from "./modules/aluno/aluno.routes.js";
 import type { AlunoService } from "./modules/aluno/aluno.service.js";
@@ -21,6 +22,10 @@ export function createApp(services: AppServices): Express {
   app.use(express.json());
 
   app.get("/health", (_req, res) => res.status(200).json({ status: "ok" }));
+
+  if (process.env.NODE_ENV !== "production") {
+    app.use(docsRoutes());
+  }
 
   app.use("/anos-letivos", anoLetivoRoutes(services.anoLetivoService));
   app.use("/turmas", turmaRoutes(services.turmaService));

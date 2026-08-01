@@ -4,21 +4,21 @@ import { asyncHandler } from "../../lib/asyncHandler.js";
 import { parseOrThrow } from "../../lib/validate.js";
 import type { MatriculaService } from "./matricula.service.js";
 
-const matricularSchema = z.object({
+export const matricularSchema = z.object({
   alunoId: z.string().uuid(),
   turmaId: z.string().uuid(),
 });
 
-const editarMatriculaSchema = z.object({
+export const editarMatriculaSchema = z.object({
   observacoes: z.string().trim().min(1),
 });
 
-const transferirSchema = z.object({
+export const transferirSchema = z.object({
   alunoId: z.string().uuid(),
   turmaDestinoId: z.string().uuid(),
 });
 
-const listarPorQuerySchema = z.union([
+export const listarPorQuerySchema = z.union([
   z.object({ alunoId: z.string().uuid(), turmaId: z.undefined() }),
   z.object({ turmaId: z.string().uuid(), alunoId: z.undefined() }),
 ]);
