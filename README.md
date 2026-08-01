@@ -130,7 +130,9 @@ npm start        # roda a versão compilada (node dist/server.js) — precisa do
 
 Todo push e pull request contra `main` roda a suíte de testes de `apps/api` automaticamente via GitHub Actions (`.github/workflows/ci.yml`).
 
-> **Pendente (manual):** o status check do CI ainda não é obrigatório para merge. Para exigir isso, um administrador do repositório precisa habilitar uma *branch protection rule* em `main` no GitHub (Settings → Branches → Branch protection rules → Require status checks to pass) marcando o check `Test (apps/api)`. Essa configuração vive no GitHub, não em arquivo versionado.
+`main` tem *branch protection* exigindo que o check `Test (apps/api)` passe antes de permitir merge — vale inclusive para o dono do repositório. Essa configuração vive nas settings do GitHub, não em arquivo versionado.
+
+Toda change é implementada numa branch própria (nome = nome da change) e submetida via pull request — nunca commit direto em `main`. Ver `AGENTS.md` para os detalhes do fluxo.
 
 ## Planejamento e próximas entregas
 

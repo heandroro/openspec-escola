@@ -53,10 +53,11 @@ Exemplos já arquivados usando essa convenção:
 - Seguir a ordem proposal → specs → design → tasks antes de implementar.
 - Rodar a suíte de testes (`npm test` em `apps/api`, inclui o teste de contrato OpenAPI) antes de considerar uma mudança em `apps/api` concluída.
 - Marcar tasks como `[x]` em `tasks.md` conforme completadas, não em lote no final.
+- Implementar toda change numa branch própria (nome = nome da change, ex. `add-openapi-docs`) e abrir um pull request — nunca commitar direto em `main`. `main` tem branch protection exigindo o check `Test (apps/api)` antes de permitir merge, inclusive para o dono do repositório (`enforce_admins: true`). Vale para qualquer change, inclusive doc-only. Arquivar (mover `changes/<name>/` para `changes/archive/`) continua sendo feito depois do merge, direto em `main` — é só mover arquivos de planejamento, baixo risco, não precisa de outro PR.
 
 **Perguntar antes:**
 - `git push`, principalmente `--force`.
-- Abrir ou mesclar pull requests.
+- Mesclar pull requests.
 - Arquivar uma change com tasks incompletas.
 - Qualquer mudança **BREAKING** no contrato HTTP da API.
 
