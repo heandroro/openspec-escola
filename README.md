@@ -20,13 +20,17 @@ O roadmap completo e o raciocínio por trás de cada entrega estão em `openspec
 
 ```
 apps/
-  api/            API REST (Node.js/TypeScript) — Entrega 1 implementada aqui
+  api/              API REST (Node.js/TypeScript) — Entrega 1 implementada aqui
 openspec/
-  config.yaml     Contexto do projeto (domínio, stack) lido automaticamente ao criar artefatos
-  changes/        Uma pasta por entrega: proposal.md, specs/, design.md, tasks.md
-.agents/skills/   Conteúdo das skills de terceiros (gitignorado — ver seção Skills)
-.claude/          Configuração do Claude Code (comandos /opsx:*, skills, settings locais)
-skills-lock.json  Lockfile das skills instaladas (fonte + hash de conteúdo)
+  config.yaml       Contexto do projeto (domínio, stack) lido automaticamente ao criar artefatos
+  changes/          Uma pasta por entrega: proposal.md, specs/, design.md, tasks.md
+  changes/archive/  Entregas já concluídas e arquivadas
+  specs/            Specs principais — fonte de verdade atual do comportamento do sistema
+.github/workflows/  CI (GitHub Actions) — roda a suíte de testes em todo push/PR contra main
+.agents/skills/     Conteúdo das skills de terceiros (gitignorado — ver seção Skills)
+.claude/            Configuração do Claude Code (comandos /opsx:*, skills, settings locais)
+AGENTS.md           Instruções para agentes de IA trabalhando neste repositório
+skills-lock.json    Lockfile das skills instaladas (fonte + hash de conteúdo)
 ```
 
 ## Ferramentas e skills instaladas
@@ -134,7 +138,6 @@ Todo o histórico de decisões (por que cada entrega existe, o que ficou de fora
 
 ```bash
 openspec list
-openspec status --change cadastro-matricula
 ```
 
 ## Licença

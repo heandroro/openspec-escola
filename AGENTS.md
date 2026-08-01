@@ -1,0 +1,66 @@
+# AGENTS.md
+
+Instruções para agentes de IA trabalhando neste repositório. Leia isto antes de propor ou implementar qualquer mudança.
+
+## O projeto
+
+**Sistema Escolar** — gestão administrativa escolar (matrícula, turmas, frequência, notas), construído entrega por entrega usando [OpenSpec](https://github.com/Fission-AI/OpenSpec) para planejamento. Usuários primários: Secretaria escolar, Coordenação Pedagógica, Professores — pessoal não-técnico, não desenvolvedores. Único app implementado hoje: `apps/api/` (Node.js/TypeScript, REST).
+
+Para instalar, testar, rodar e compilar `apps/api`, veja `README.md` — seções "Como rodar" e "CI". Não duplicado aqui.
+
+## Onde as coisas vivem
+
+| Caminho | O que é |
+|---|---|
+| `openspec/config.yaml` | Contexto do projeto (domínio, stack), lido automaticamente pelo OpenSpec ao criar artefatos |
+| `openspec/specs/<capability>/spec.md` | Specs principais — fonte de verdade atual do comportamento do sistema |
+| `openspec/changes/<name>/` | Change ativa: `proposal.md`, `specs/` (delta), `design.md`, `tasks.md` |
+| `openspec/changes/archive/<data>-<name>/` | Changes já concluídas e arquivadas |
+| `apps/api/` | API REST — único app implementado |
+
+`openspec list` mostra as changes ativas no momento.
+
+## Ciclo de vida de uma change
+
+```
+proposal → specs → design → tasks → apply → archive
+```
+
+Cada etapa tem um comando `/opsx:*`:
+
+| Comando | Faz o quê |
+|---|---|
+| `/opsx:explore` | Pensar, investigar, comparar opções — sem escrever código nem implementar |
+| `/opsx:propose` | Criar uma change nova com todos os artefatos de planejamento numa etapa |
+| `/opsx:apply` | Implementar as tasks de uma change |
+| `/opsx:sync` | Mesclar as delta specs de uma change nas specs principais, sem arquivar |
+| `/opsx:archive` | Finalizar uma change concluída e movê-la para `archive/` |
+| `/opsx:update` | Revisar os artefatos de uma change existente, mantendo-os coerentes |
+
+## Convenção `skip_specs: true`
+
+Uma change declara `skip_specs: true` no `.openspec.yaml` quando ela **não altera comportamento observável no nível em que os specs estão escritos** — specs descrevem comportamento, não implementação; se o comportamento não muda, nenhuma spec deve mudar.
+
+Exemplos já arquivados usando essa convenção:
+- `nest-matricula-listing-routes` (`openspec/changes/archive/`) — reformulou o contrato HTTP de um endpoint, mas o requisito de negócio já estava escrito em nível de comportamento ("consultar matrículas por aluno ou por turma"), sem amarrar a um formato de URL específico.
+- `cover-404-behavior` (`openspec/changes/archive/`) — adicionou cobertura de teste e corrigiu documentação para um comportamento (404) que já existia; nada de novo foi introduzido.
+
+**Nunca** use `skip_specs` para evitar escrever um requisito real. Se o comportamento observável do sistema muda, a spec muda junto.
+
+## Limites de comportamento para agentes
+
+**Sempre:**
+- Seguir a ordem proposal → specs → design → tasks antes de implementar.
+- Rodar a suíte de testes (`npm test` em `apps/api`, inclui o teste de contrato OpenAPI) antes de considerar uma mudança em `apps/api` concluída.
+- Marcar tasks como `[x]` em `tasks.md` conforme completadas, não em lote no final.
+
+**Perguntar antes:**
+- `git push`, principalmente `--force`.
+- Abrir ou mesclar pull requests.
+- Arquivar uma change com tasks incompletas.
+- Qualquer mudança **BREAKING** no contrato HTTP da API.
+
+**Nunca:**
+- Commitar sem o usuário ter pedido.
+- Pular hooks ou CI (`--no-verify`) sem pedido explícito.
+- Inventar um requisito de spec só para a validação do `openspec` passar.

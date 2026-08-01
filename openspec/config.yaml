@@ -42,3 +42,11 @@ context: |
 #     archive:
 #       guidance:
 #         - Summarize the archive outcome before finishing
+
+operations:
+  archive:
+    guidance:
+      - Depois de arquivar, considere se README.md (seções Status e Estrutura
+        do repositório) e AGENTS.md ainda refletem o estado atual do
+        projeto; se não, use a skill technical-documentation para
+        atualizá-los.
