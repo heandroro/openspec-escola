@@ -18,10 +18,35 @@ export const transferirSchema = z.object({
   turmaDestinoId: z.string().uuid(),
 });
 
-export const listarPorQuerySchema = z.union([
-  z.object({ alunoId: z.string().uuid(), turmaId: z.undefined() }),
-  z.object({ turmaId: z.string().uuid(), alunoId: z.undefined() }),
-]);
+/** Montado em `/alunos/:alunoId/matriculas` — `mergeParams` expõe `alunoId` do path pai. */
+export function matriculasPorAlunoRoutes(service: MatriculaService): Router {
+  const router = Router({ mergeParams: true });
+
+  router.get(
+    "/",
+    asyncHandler(async (req, res) => {
+      const matriculas = await service.listarPorAluno(req.params.alunoId);
+      res.status(200).json(matriculas);
+    }),
+  );
+
+  return router;
+}
+
+/** Montado em `/turmas/:turmaId/matriculas` — `mergeParams` expõe `turmaId` do path pai. */
+export function matriculasPorTurmaRoutes(service: MatriculaService): Router {
+  const router = Router({ mergeParams: true });
+
+  router.get(
+    "/",
+    asyncHandler(async (req, res) => {
+      const matriculas = await service.listarAtivasPorTurma(req.params.turmaId);
+      res.status(200).json(matriculas);
+    }),
+  );
+
+  return router;
+}
 
 export function matriculaRoutes(service: MatriculaService): Router {
   const router = Router();
@@ -32,18 +57,6 @@ export function matriculaRoutes(service: MatriculaService): Router {
       const data = parseOrThrow(matricularSchema, req.body);
       const matricula = await service.matricular(data);
       res.status(201).json(matricula);
-    }),
-  );
-
-  router.get(
-    "/",
-    asyncHandler(async (req, res) => {
-      const query = parseOrThrow(listarPorQuerySchema, req.query);
-      const matriculas =
-        "alunoId" in query && query.alunoId
-          ? await service.listarPorAluno(query.alunoId)
-          : await service.listarAtivasPorTurma((query as { turmaId: string }).turmaId);
-      res.status(200).json(matriculas);
     }),
   );
 

@@ -5,7 +5,11 @@ import { alunoRoutes } from "./modules/aluno/aluno.routes.js";
 import type { AlunoService } from "./modules/aluno/aluno.service.js";
 import { anoLetivoRoutes } from "./modules/anoLetivo/anoLetivo.routes.js";
 import type { AnoLetivoService } from "./modules/anoLetivo/anoLetivo.service.js";
-import { matriculaRoutes } from "./modules/matricula/matricula.routes.js";
+import {
+  matriculaRoutes,
+  matriculasPorAlunoRoutes,
+  matriculasPorTurmaRoutes,
+} from "./modules/matricula/matricula.routes.js";
 import type { MatriculaService } from "./modules/matricula/matricula.service.js";
 import { turmaRoutes } from "./modules/turma/turma.routes.js";
 import type { TurmaService } from "./modules/turma/turma.service.js";
@@ -31,6 +35,8 @@ export function createApp(services: AppServices): Express {
   app.use("/turmas", turmaRoutes(services.turmaService));
   app.use("/alunos", alunoRoutes(services.alunoService));
   app.use("/matriculas", matriculaRoutes(services.matriculaService));
+  app.use("/alunos/:alunoId/matriculas", matriculasPorAlunoRoutes(services.matriculaService));
+  app.use("/turmas/:turmaId/matriculas", matriculasPorTurmaRoutes(services.matriculaService));
 
   app.use((err: unknown, _req: Request, res: Response, _next: NextFunction) => {
     if (err instanceof ValidationError) {

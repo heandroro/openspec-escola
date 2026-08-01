@@ -37,7 +37,7 @@ describe("transferência entre turmas", () => {
     expect(res.body.encerrada).toMatchObject({ turmaId: turmaAId, status: "ENCERRADA" });
     expect(res.body.nova).toMatchObject({ turmaId: turmaBId, status: "ATIVA" });
 
-    const historico = await request(app).get("/matriculas").query({ alunoId });
+    const historico = await request(app).get(`/alunos/${alunoId}/matriculas`);
     expect(historico.body).toHaveLength(2);
     expect(historico.body.map((m: { status: string }) => m.status).sort()).toEqual([
       "ATIVA",

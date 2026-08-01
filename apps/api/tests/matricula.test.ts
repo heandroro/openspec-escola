@@ -70,7 +70,7 @@ describe("matricula", () => {
       const { turmaAId, alunoId } = await criarFixtures(app);
       await request(app).post("/matriculas").send({ alunoId, turmaId: turmaAId });
 
-      const res = await request(app).get("/matriculas").query({ alunoId });
+      const res = await request(app).get(`/alunos/${alunoId}/matriculas`);
       expect(res.status).toBe(200);
       expect(res.body).toHaveLength(1);
       expect(res.body[0]).toMatchObject({ alunoId, turmaId: turmaAId, status: "ATIVA" });
@@ -80,7 +80,7 @@ describe("matricula", () => {
       const { turmaAId, alunoId } = await criarFixtures(app);
       await request(app).post("/matriculas").send({ alunoId, turmaId: turmaAId });
 
-      const res = await request(app).get("/matriculas").query({ turmaId: turmaAId });
+      const res = await request(app).get(`/turmas/${turmaAId}/matriculas`);
       expect(res.status).toBe(200);
       expect(res.body).toHaveLength(1);
       expect(res.body[0].alunoId).toBe(alunoId);

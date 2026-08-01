@@ -8,10 +8,20 @@ import { buildInMemoryApp } from "./helpers/inMemoryApp.js";
 // be documented as just another business endpoint.
 const DOC_DELIVERY_PATHS = new Set(["/openapi.json"]);
 
-function mountPrefixFromRegexp(regexp: RegExp): string {
-  const match = regexp.source.match(/^\^\\\/(.+)\\\/\?\(\?=\\\/\|\$\)$/);
-  if (!match) return "";
-  return "/" + match[1].replace(/\\\//g, "/");
+// Converte o regexp que o Express gera para um mount path de volta ao path
+// legível, no formato do OpenAPI. Cobre mounts simples (`/turmas`) e mounts
+// com parâmetro (`/alunos/:alunoId/matriculas`), cujo regexp traz cada
+// parâmetro como um grupo de captura, nomeado em `layer.keys` na mesma ordem.
+function mountPrefixFromRegexp(regexp: RegExp, keys: { name: string }[]): string {
+  let source = regexp.source.replace(/^\^/, "").replace(/\\\/\?\(\?=\\\/\|\$\)$/, "");
+
+  let keyIndex = 0;
+  source = source.replace(/\(\?:\\\/\(\[\^\/\]\+\?\)\)/g, () => {
+    const key = keys[keyIndex++];
+    return key ? `/{${key.name}}` : "";
+  });
+
+  return source.replace(/\\\//g, "/");
 }
 
 function collectExpressRoutes(app: Express): string[] {
@@ -23,6 +33,7 @@ function collectExpressRoutes(app: Express): string[] {
         route?: { path: string; methods: Record<string, boolean> };
         name?: string;
         regexp: RegExp;
+        keys?: { name: string }[];
         handle?: { stack?: unknown[] };
       };
 
@@ -34,7 +45,7 @@ function collectExpressRoutes(app: Express): string[] {
           routes.push(`${method.toUpperCase()} ${fullPath}`);
         }
       } else if (layer.name === "router" && layer.handle?.stack) {
-        walk(layer.handle.stack, prefix + mountPrefixFromRegexp(layer.regexp));
+        walk(layer.handle.stack, prefix + mountPrefixFromRegexp(layer.regexp, layer.keys ?? []));
       }
     }
   }

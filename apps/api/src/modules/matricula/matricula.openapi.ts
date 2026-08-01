@@ -29,22 +29,6 @@ const matriculaIdParamSchema = z.object({
   id: z.string().uuid(),
 });
 
-// Schema só para documentação: o endpoint real valida com um z.union
-// mutuamente exclusivo (ver listarPorQuerySchema em matricula.routes.ts),
-// que zod-to-openapi não representa como parâmetros de query.
-const listarMatriculasQuerySchemaDoc = z.object({
-  alunoId: z
-    .string()
-    .uuid()
-    .optional()
-    .openapi({ description: "Lista matrículas deste aluno (mutuamente exclusivo com turmaId)" }),
-  turmaId: z
-    .string()
-    .uuid()
-    .optional()
-    .openapi({ description: "Lista matrículas ativas desta turma (mutuamente exclusivo com alunoId)" }),
-});
-
 registry.registerPath({
   method: "post",
   path: "/matriculas",
@@ -66,18 +50,35 @@ registry.registerPath({
 
 registry.registerPath({
   method: "get",
-  path: "/matriculas",
+  path: "/alunos/{alunoId}/matriculas",
   tags: ["Matrícula"],
-  summary: "Lista matrículas por aluno ou por turma (exatamente um dos dois)",
+  summary: "Lista as matrículas de um aluno (ativa e histórico)",
   request: {
-    query: listarMatriculasQuerySchemaDoc,
+    params: z.object({ alunoId: z.string().uuid() }),
   },
   responses: {
     200: {
-      description: "Lista de matrículas",
+      description: "Lista de matrículas do aluno",
       content: { "application/json": { schema: z.array(matriculaResponseSchema) } },
     },
-    400: errorResponses.validation,
+    404: errorResponses.notFound,
+  },
+});
+
+registry.registerPath({
+  method: "get",
+  path: "/turmas/{turmaId}/matriculas",
+  tags: ["Matrícula"],
+  summary: "Lista as matrículas ativas de uma turma",
+  request: {
+    params: z.object({ turmaId: z.string().uuid() }),
+  },
+  responses: {
+    200: {
+      description: "Lista de matrículas ativas da turma",
+      content: { "application/json": { schema: z.array(matriculaResponseSchema) } },
+    },
+    404: errorResponses.notFound,
   },
 });
 
